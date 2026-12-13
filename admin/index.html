@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Super Admin</title>
+  <link rel="icon" href="../assets/img/logo-kkm.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-nav="" data-title="Super Admin"
+  data-desc="Kelola seluruh data portal: tambah, ubah, hapus, dan ekspor dari tiga sumber data.">
+
+  <main>
+    <div id="auth-root"></div>
+    <div id="admin-root" hidden>
+      <div class="container">
+        <div class="row row-between section" id="user-bar"></div>
+
+        <div class="card card-flat mt-4">
+          <div class="row row-between">
+            <div>
+              <h2 class="card-title mb-0">Ekspor semua data</h2>
+              <p class="small muted mb-0">Satu berkas Excel berisi seluruh sheet: proker, progres mingguan, laporan kelompok, data warga, survey potensi.</p>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-accent" id="btn-all-xlsx" type="button">Unduh semua (Excel)</button>
+              <button class="btn btn-secondary" id="btn-reload" type="button">Muat ulang data</button>
+            </div>
+          </div>
+          <p class="small muted mt-4 mb-0">Panel per modul:
+            <a href="../proker/admin.html">Monitoring Proker</a> ·
+            <a href="../datawarga/admin.html">Data Warga</a> ·
+            <a href="../survey/admin.html">Survey Potensi</a>
+          </p>
+        </div>
+
+        <div id="alert-area" class="mt-4"></div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" data-tab="proker" aria-selected="true">Monitoring Proker</button>
+          <button class="tab" role="tab" data-tab="warga" aria-selected="false">Data Warga</button>
+          <button class="tab" role="tab" data-tab="potensi" aria-selected="false">Survey Potensi</button>
+        </div>
+        <div id="panels"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/pages/proker-shared.js"></script>
+  <script src="../assets/js/pages/super-admin.js"></script>
+</body>
+</html>

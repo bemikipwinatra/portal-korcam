@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring Proker</title>
+  <link rel="icon" href="../assets/img/logo-kkm.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-nav="proker" data-title="Monitoring Program Kerja"
+  data-desc="Laporkan progres proker kelompok setiap minggu. Progres bersifat kumulatif (0–100%) dan tidak boleh turun.">
+
+  <main>
+    <div class="container">
+      <div id="config-warning" class="section"></div>
+      <section class="section">
+        <div class="card">
+          <h2 class="card-title">1. Pilih kelompok dan minggu</h2>
+          <p class="card-sub">Progres minggu ini dihitung dari awal program (kumulatif), bukan hanya pekerjaan minggu ini.</p>
+          <div class="form-grid">
+            <div class="form-group"><label for="f-desa">Desa <span class="req">*</span></label><select class="input" id="f-desa"></select></div>
+            <div class="form-group"><label for="f-kelompok">Kelompok <span class="req">*</span></label><select class="input" id="f-kelompok"></select></div>
+            <div class="form-group"><label for="f-minggu">Minggu ke- <span class="req">*</span></label><input class="input" type="number" id="f-minggu" min="1" max="52" step="1" inputmode="numeric"><div class="hint" id="f-minggu-hint"></div></div>
+          </div>
+        </div>
+        <div id="area" class="mt-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/pages/proker-shared.js"></script>
+  <script src="../assets/js/pages/proker-lapor.js"></script>
+</body>
+</html>

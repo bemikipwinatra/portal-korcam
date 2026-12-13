@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Admin Survey</title>
+  <link rel="icon" href="../assets/img/logo-kkm.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-nav="survey" data-title="Panel Admin Survey Potensi"
+  data-desc="Lihat, saring, dan unduh data survei potensi seluruh desa.">
+
+  <template id="header-actions"><a class="btn btn-secondary btn-sm" href="laporan.html">Laporan Cetak</a><a class="btn btn-secondary btn-sm" href="index.html">Formulir</a></template>
+
+  <main>
+    <div id="auth-root"></div>
+    <div id="admin-root" hidden>
+      <div class="container">
+        <div class="row row-between section" id="user-bar"></div>
+        <div id="alert-area" class="section"></div>
+        <div class="grid grid-4" id="stats"></div>
+        <section class="section">
+          <div class="toolbar">
+            <input class="input grow" id="f-search" type="search" placeholder="Cari nama objek, dusun, surveyor" aria-label="Cari">
+            <select class="input" id="f-desa" aria-label="Desa"></select>
+            <select class="input" id="f-kat" aria-label="Kategori"></select>
+            <select class="input" id="f-kel" aria-label="Kelompok"></select>
+            <button class="btn btn-secondary" id="btn-refresh" type="button">Muat ulang</button>
+            <button class="btn btn-secondary" id="btn-export" type="button">Unduh CSV</button>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/pages/sv-admin.js"></script>
+</body>
+</html>

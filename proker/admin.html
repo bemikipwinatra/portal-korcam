@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel Admin Proker</title>
+  <link rel="icon" href="../assets/img/logo-kkm.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-nav="proker" data-title="Panel Admin Monitoring Proker"
+  data-desc="Pantau progres seluruh kelompok, kelola proker, dan atur target mingguan.">
+
+  <main>
+    <div id="auth-root"></div>
+    <div id="admin-root" hidden>
+      <div class="container">
+        <div class="row row-between section" id="user-bar"></div>
+
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" data-tab="ringkasan" aria-selected="true">Ringkasan</button>
+          <button class="tab" role="tab" data-tab="belum" aria-selected="false">Belum Lapor</button>
+          <button class="tab" role="tab" data-tab="kelompok" aria-selected="false">Laporan Kelompok</button>
+          <button class="tab" role="tab" data-tab="kelola" aria-selected="false">Kelola Proker</button>
+        </div>
+        <div id="alert-area"></div>
+
+        <section class="tab-panel" id="panel-ringkasan">
+          <div class="grid grid-4" id="stats"></div>
+          <div class="toolbar mt-5">
+            <select class="input" id="flt-desa" aria-label="Filter desa"></select>
+            <select class="input" id="flt-status" aria-label="Filter status">
+              <option value="">Semua status</option><option>Belum Mulai</option><option>Sesuai Target</option><option>Terlambat</option><option>Selesai</option>
+            </select>
+            <button class="btn btn-secondary" id="btn-refresh" type="button">Muat ulang</button>
+            <button class="btn btn-secondary" id="btn-export" type="button">Unduh CSV</button>
+          </div>
+          <div id="tbl-ringkasan"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-belum" hidden>
+          <h2 class="section-title">Belum lapor minggu terbaru</h2>
+          <p class="section-desc" id="belum-desc"></p>
+          <div id="belum-list"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-kelompok" hidden>
+          <h2 class="section-title">Laporan tingkat kelompok</h2>
+          <p class="section-desc">Pendataan sosial ekonomi, kebutuhan bantuan, dan kendala umum tiap minggu.</p>
+          <div id="tbl-kelompok"></div>
+        </section>
+
+        <section class="tab-panel" id="panel-kelola" hidden>
+          <div class="card">
+            <h2 class="card-title">Tambah proker</h2>
+            <p class="card-sub">Rencana target mingguan dibuat linear otomatis, lalu dapat diubah lewat tombol “Target”.</p>
+            <div class="form-grid">
+              <div class="form-group"><label for="n-desa">Desa</label><select class="input" id="n-desa"></select></div>
+              <div class="form-group"><label for="n-kel">Kelompok</label><select class="input" id="n-kel"></select></div>
+              <div class="form-group wide"><label for="n-nama">Nama proker <span class="req">*</span></label><input class="input" id="n-nama" maxlength="150" placeholder="mis. Bimbingan belajar anak desa"></div>
+              <div class="form-group wide"><label for="n-desk">Deskripsi singkat</label><input class="input" id="n-desk" maxlength="500"></div>
+              <div class="form-group"><label for="n-minggu">Jumlah minggu rencana</label><input class="input" type="number" id="n-minggu" min="1" max="24" step="1"></div>
+            </div>
+            <button class="btn btn-primary" id="btn-add" type="button">Tambah proker</button>
+          </div>
+          <h2 class="section-title mt-5">Proker terdaftar</h2>
+          <div id="tbl-kelola"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/progress.js"></script>
+  <script src="../assets/js/pages/proker-shared.js"></script>
+  <script src="../assets/js/pages/proker-admin.js"></script>
+</body>
+</html>

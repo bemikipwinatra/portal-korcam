@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Rumah Warga</title>
+  <link rel="icon" href="../assets/img/logo-kkm.png">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-nav="datawarga" data-title="Data Rumah Warga"
+  data-desc="Formulir pendataan kondisi rumah tangga warga. Isi satu formulir untuk satu kepala keluarga.">
+
+  <main>
+    <div class="container">
+      <div class="section" id="config-warning"></div>
+      <div id="result"></div>
+      <form id="form" class="card" novalidate>
+        <fieldset>
+          <legend>1. Lokasi tugas</legend>
+          <div class="form-grid">
+            <div class="form-group"><label for="desa_id">Desa <span class="req">*</span></label><select class="input" id="desa_id" name="desa_id"><option value="">Memuat…</option></select><div class="error-text" data-err="desa_id" hidden></div></div>
+            <div class="form-group"><label for="kelompok_id">Kelompok <span class="req">*</span></label><select class="input" id="kelompok_id" name="kelompok_id" disabled><option value="">Pilih desa dahulu</option></select><div class="error-text" data-err="kelompok_id" hidden></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Identitas kepala keluarga</legend>
+          <div class="form-grid">
+            <div class="form-group wide"><label for="nama_kepala_keluarga">Nama kepala keluarga <span class="req">*</span></label><input class="input" id="nama_kepala_keluarga" name="nama_kepala_keluarga" maxlength="120" autocomplete="off"><div class="error-text" data-err="nama_kepala_keluarga" hidden></div></div>
+            <div class="form-group"><label for="nomor_kk">Nomor KK <span class="req">*</span></label><input class="input" id="nomor_kk" name="nomor_kk" inputmode="numeric" maxlength="16" autocomplete="off"><div class="hint">16 digit angka</div><div class="error-text" data-err="nomor_kk" hidden></div></div>
+            <div class="form-group"><label for="nik">NIK <span class="req">*</span></label><input class="input" id="nik" name="nik" inputmode="numeric" maxlength="16" autocomplete="off"><div class="hint">16 digit angka</div><div class="error-text" data-err="nik" hidden></div></div>
+            <div class="form-group wide"><label for="pekerjaan">Pekerjaan <span class="req">*</span></label><input class="input" id="pekerjaan" name="pekerjaan" maxlength="100" placeholder="Contoh: petani, buruh, wiraswasta"><div class="error-text" data-err="pekerjaan" hidden></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Alamat</legend>
+          <div class="form-grid">
+            <div class="form-group wide"><label for="alamat">Alamat <span class="req">*</span></label><input class="input" id="alamat" name="alamat" maxlength="200" placeholder="Nama jalan, gang, atau dusun"><div class="error-text" data-err="alamat" hidden></div></div>
+            <div class="form-group"><label for="rt">RT <span class="req">*</span></label><input class="input" id="rt" name="rt" maxlength="3" inputmode="numeric"><div class="error-text" data-err="rt" hidden></div></div>
+            <div class="form-group"><label for="rw">RW <span class="req">*</span></label><input class="input" id="rw" name="rw" maxlength="3" inputmode="numeric"><div class="error-text" data-err="rw" hidden></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Tautan foto</legend>
+          <div class="note-box"><strong>Cara mengirim foto:</strong> unggah foto ke Google Drive, buka <em>Bagikan</em>, atur akses <em>“Siapa saja yang memiliki link”</em> (peran Pelihat), lalu tempel tautannya di bawah. Foto KK memuat data pribadi — bila ingin lebih aman, bagikan hanya ke email admin<span id="admin-email"></span>.</div>
+          <div class="form-grid">
+            <div class="form-group"><label for="foto_kk_url">Tautan foto KK <span class="req">*</span></label><input class="input" id="foto_kk_url" type="url" inputmode="url" maxlength="500" placeholder="https://drive.google.com/..."><div class="error-text" data-err="foto_kk_url" hidden></div></div>
+            <div class="form-group"><label for="foto_rumah_url">Tautan foto rumah <span class="req">*</span></label><input class="input" id="foto_rumah_url" type="url" inputmode="url" maxlength="500" placeholder="https://drive.google.com/..."><div class="error-text" data-err="foto_rumah_url" hidden></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Status desil kesejahteraan</legend>
+          <div class="form-group"><label for="status_desil">Desil <span class="req">*</span></label>
+            <select class="input" id="status_desil" name="status_desil"><option value="">Pilih status desil</option><option value="tidak_terdaftar">Tidak terdaftar</option><option value="1">Desil 1</option><option value="2">Desil 2</option><option value="3">Desil 3</option><option value="4">Desil 4</option><option value="5">Desil 5</option><option value="6">Desil 6</option><option value="7">Desil 7</option><option value="8">Desil 8</option><option value="9">Desil 9</option><option value="10">Desil 10</option></select>
+            <div class="error-text" data-err="status_desil" hidden></div></div>
+          <div class="form-group" id="wrap-kuliah" hidden><label class="choice"><input type="checkbox" id="anak_ingin_kuliah"> Ada anak yang ingin kuliah</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. Kondisi rumah tangga</legend>
+          <div class="form-group"><span class="label">Rumah berlantai tanah <span class="req">*</span></span><div class="choice-row"><label class="choice"><input type="radio" name="rumah_lantai_tanah" value="ya"> Ya</label><label class="choice"><input type="radio" name="rumah_lantai_tanah" value="tidak"> Tidak</label></div><div class="error-text" data-err="rumah_lantai_tanah" hidden></div></div>
+          <div class="form-group"><span class="label">Rumah belum memiliki listrik <span class="req">*</span></span><div class="choice-row"><label class="choice"><input type="radio" name="belum_ada_listrik" value="ya"> Ya</label><label class="choice"><input type="radio" name="belum_ada_listrik" value="tidak"> Tidak</label></div><div class="error-text" data-err="belum_ada_listrik" hidden></div></div>
+          <div class="form-group"><span class="label">Ada anak yang tidak sekolah <span class="req">*</span></span><div class="choice-row"><label class="choice"><input type="radio" name="anak_tidak_sekolah" value="ya"> Ya</label><label class="choice"><input type="radio" name="anak_tidak_sekolah" value="tidak"> Tidak</label></div><div class="error-text" data-err="anak_tidak_sekolah" hidden></div></div>
+          <div class="form-group" id="wrap-nama-anak" hidden><label for="nama_anak">Nama anak yang tidak sekolah</label><textarea class="input" id="nama_anak" rows="3" placeholder="Tulis satu nama per baris"></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>7. Konfirmasi</legend>
+          <div class="form-group"><label class="choice"><input type="checkbox" id="persetujuan"> Saya menyetujui data ini digunakan untuk keperluan program kerja KKM <span class="req">*</span></label><div class="error-text" data-err="persetujuan" hidden></div></div>
+        </fieldset>
+
+        <button class="btn btn-primary btn-block" id="submit-btn" type="submit">Kirim data</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/pages/dw-form.js"></script>
+</body>
+</html>

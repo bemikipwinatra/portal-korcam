@@ -1,0 +1,10 @@
+{
+  "name": "portal-digital-kkm",
+  "private": true,
+  "description": "Portal Digital KKM IKIP PGRI Bojonegoro — HTML/CSS/JS statis + Google Apps Script",
+  "scripts": {
+    "test": "node tests/progress.test.js && node tests/server-parity.test.js && node tests/server.test.js",
+    "test:pages": "node tests/pages.smoke.js"
+  },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
